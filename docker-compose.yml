@@ -1,0 +1,67 @@
+# Project Aegis-Gate — live attack-and-termination demo topology
+#
+#   attacker  --(1) requests token, sends malicious payload-->  aegis-gate
+#   aegis-gate --(2) forwards benign/inspected traffic-------->  nginx-backend
+#   aegis-gate --(3) on TERMINATE_SESSION verdict------------->  kills the attacker's socket
+#
+# Run:
+#   docker compose up --build
+#
+# Watch the `aegis-gate` container logs for the SIEM JSON event the moment
+# the `attacker` container's SQLi payload is fired; the `attacker`
+# container's own log shows the connection getting killed and the
+# follow-up request being rejected with 403.
+
+networks:
+  edge:
+    driver: bridge
+  aegis-net:
+    driver: bridge
+    internal: true
+
+services:
+  backend:
+    build:
+      context: ./nginx
+    container_name: backend
+    networks:
+      - aegis-net
+    # NOTE: intentionally NOT published to the host. The backend must only
+    # be reachable from the aegis-gate container over aegis-net, otherwise
+    # clients can bypass the DPI gateway entirely and hit it directly,
+    # defeating the whole Zero-Trust design (see nginx/backend.conf).
+    expose:
+      - "9000"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 3
+
+  aegis-gate:
+    build:
+      context: .
+    container_name: aegis-gate
+    networks:
+      - edge
+      - aegis-net
+    ports:
+      - "8443:8443"
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8443/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 3
+
+  attacker:
+    build:
+      context: ./attacker
+    container_name: attacker
+    networks:
+      - edge
+    depends_on:
+      aegis-gate:
+        condition: service_healthy
