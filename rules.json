@@ -1,0 +1,86 @@
+[
+  {
+    "id": "OWASP-001",
+    "target": "HTTP_BODY",
+    "pattern": "(?i)<script[^>]*>.*?</script>|<[^>]+\\bon(error|load|click|mouseover|focus|toggle|animationstart)\\s*=|javascript\\s*:|expression\\s*\\(|vbscript\\s*:",
+    "description": "Cross-Site Scripting (XSS) - Script tags, HTML5 event handlers, and pseudo-protocols"
+  },
+  {
+    "id": "OWASP-002",
+    "target": "HTTP_BODY",
+    "pattern": "(?i)(\\bunion\\b\\s+(\\ball\\b\\s+)?\\bselect\\b|\\bselect\\b\\s+.+?\\s+\\bfrom\\b|('\\s*or\\s*['\"]?\\d+['\"]?\\s*=\\s*['\"]?\\d+|\\bdrop\\b\\s+\\btable\\b|\\bexec(ute)?\\b\\s+\\bxp_|\\bsleep\\s*\\(|\\bwaitfor\\b\\s+\\bdelay\\b))",
+    "description": "SQL Injection (SQLi) - UNION, SELECT, tautology bypasses, stacked queries, and time-based blind payloads"
+  },
+  {
+    "id": "OWASP-003",
+    "target": "RAW_PAYLOAD",
+    "pattern": "(?i)(/etc/(passwd|shadow|hosts)|/proc/self/|/bin/(sh|bash|zsh|dash)|cmd\\.exe|powershell(\\.exe)?|(\\||;|&&|`)\\s*(cat|ls|whoami|id|uname|nc|wget|curl)\\b)",
+    "description": "Local File Inclusion (LFI) & OS Command Injection - Sensitive paths, shells, and chained commands"
+  },
+  {
+    "id": "OWASP-004",
+    "target": "HTTP_HEADERS",
+    "pattern": "(?i)\\$\\{\\s*(jndi|\\$\\{.*?:).*?(ldap|ldaps|rmi|dns|iiop|corba|http)",
+    "description": "Log4Shell (CVE-2021-44228) - Standard and obfuscated nested JNDI lookup payloads"
+  },
+  {
+    "id": "OWASP-005",
+    "target": "HTTP_HEADERS",
+    "pattern": "(?i)\\b(curl|wget|python-requests|go-http-client|libwww-perl)\\b\\s*[-/]",
+    "description": "Suspicious Command-Line & Automated Client Headers"
+  },
+  {
+    "id": "OWASP-006",
+    "target": "HTTP_BODY",
+    "pattern": "(?i)\\b(eval|exec|system|passthru|shell_exec|popen|proc_open|assert|base64_decode)\\s*\\(",
+    "description": "Remote Code Execution (RCE) - Dangerous dynamic execution and decoding functions"
+  },
+  {
+    "id": "OWASP-007",
+    "target": "HTTP_HEADERS",
+    "pattern": "(?i)\\b(nikto|nmap|sqlmap|masscan|zmap|dirbuster|gobuster|ffuf|wfuzz|nuclei|hydra|acunetix|nessus|openvas|burp)\\b",
+    "description": "Malicious Scanner & Reconnaissance User-Agents"
+  },
+  {
+    "id": "OWASP-008",
+    "target": "RAW_PAYLOAD",
+    "pattern": "(?i)(\\.\\./|\\.\\.\\\\|%2e%2e%2f|%2e%2e/|\\.\\.%2f|%2e%2e%5c|%252e%252e%252f)",
+    "description": "Path Traversal (Directory Climbing) - Plaintext, backslash, URL-encoded, and double-encoded"
+  },
+  {
+    "id": "OWASP-009",
+    "target": "RAW_PAYLOAD",
+    "pattern": "(?i)(169\\.254\\.169\\.254|metadata\\.google\\.internal|127\\.0\\.0\\.1|localhost|0\\.0\\.0\\.0|\\[::1\\]|file:///|gopher://|dict://)",
+    "description": "Server-Side Request Forgery (SSRF) - Cloud metadata endpoints, loopback IPs, and internal schemes"
+  },
+  {
+    "id": "OWASP-010",
+    "target": "HTTP_BODY",
+    "pattern": "(?i)(\\{\\{.*?(config|self|__class__|__mro__|__subclasses__|__globals__).*?\\}\\}|\\$\\{.*?(T\\(java\\.lang|Runtime|ProcessBuilder).*?\\}|<%.*?%>)",
+    "description": "Server-Side Template Injection (SSTI) - Jinja2, Spring SpEL, and JSP/ERB expressions"
+  },
+  {
+    "id": "OWASP-011",
+    "target": "HTTP_BODY",
+    "pattern": "(?i)(<!DOCTYPE[^>]+\\[|<!ENTITY\\s+[^>]+(SYSTEM|PUBLIC))",
+    "description": "XML External Entity (XXE) Injection"
+  },
+  {
+    "id": "OWASP-012",
+    "target": "HTTP_BODY",
+    "pattern": "(?i)(class\\.module\\.classLoader|spring\\.cloud\\.function\\.routing-expression)",
+    "description": "Java/Spring Framework Exploits (Spring4Shell CVE-2022-22965 & CVE-2022-22963)"
+  },
+  {
+    "id": "OWASP-013",
+    "target": "RAW_PAYLOAD",
+    "pattern": "(?i)(/\\.env|/\\.git/(config|HEAD)|/wp-config\\.php|/web\\.config|/actuator/env|/actuator/heapdump)",
+    "description": "Sensitive File & Configuration Disclosure Probes"
+  },
+  {
+    "id": "OWASP-014",
+    "target": "HTTP_HEADERS",
+    "pattern": "(%0d%0a|\\r\\n)",
+    "description": "CRLF Injection & HTTP Response Splitting"
+  }
+]
